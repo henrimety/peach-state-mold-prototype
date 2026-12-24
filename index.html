@@ -686,6 +686,33 @@
     padding: 0.25rem 0.4rem;
   }
 
+.chat-handoff {
+    flex: 0 0 100%;
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #f7f9f7;
+    font-size: 0.85rem;
+  }
+  .chat-handoff strong { font-size: 0.92rem; }
+  .chat-handoff p { margin: 0; color: var(--ink-2); }
+  .handoff-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .handoff-actions .btn { flex: 1 1 auto; min-height: 40px; padding: 0.5rem 0.7rem; font-size: 0.85rem; }
+  .handoff-form { display: grid; gap: 0.5rem; }
+  .handoff-form label { display: grid; gap: 0.25rem; font-size: 0.8rem; font-weight: 700; }
+  .handoff-form input, .handoff-form textarea {
+    width: 100%;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid #c9d2cc;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.85rem;
+  }
+  .handoff-form .btn { width: 100%; }
+  .chat-handoff .status { font-size: 0.78rem; color: var(--muted); }
+
   @media (max-width: 720px) {
     .chat-launcher { right: 0.75rem; bottom: 5.4rem; }
     .chat-panel {
@@ -1167,6 +1194,7 @@
     <button type="button" data-question="How much does remediation cost?">Pricing</button>
     <button type="button" data-question="I have an active leak">Emergency</button>
     <button type="button" data-question="Do you serve Decatur?">Service area</button>
+    <button type="button" id="chat-human">Talk to a human</button>
   </div>
   <form class="chat-form" id="chat-form">
     <input id="chat-input" type="text" placeholder="Type your message..." aria-label="Type your message" autocomplete="off">
@@ -1319,6 +1347,9 @@
     var quick = document.getElementById('chat-quick');
     var open = false;
     var offerAdded = false;
+    var escalated = false;
+    var userTurns = 0;
+    var DEFAULT_REPLY = 'I can help with the free inspection, pricing, scheduling, or an emergency. What would you like to know?';
 
     function scrollLog() {
       log.scrollTop = log.scrollHeight;
@@ -1367,14 +1398,14 @@
       if (/schedul|book|appointment/.test(text)) {
         return 'You can choose a day and time in the booking form. It takes a minute, and the live site will confirm the appointment and send reminders.';
       }
-      return 'I can help with the free inspection, pricing, scheduling, or an emergency. What would you like to know?';
+      return DEFAULT_REPLY;
     }
 
-    function reply(question) {
+    function reply(answer) {
       var typing = showTyping();
       window.setTimeout(function () {
         removeTyping(typing);
-        addMessage(getReply(question), 'agent');
+        addMessage(answer, 'agent');
         if (offerAdded) { return; }
         offerAdded = true;
         var note = document.createElement('div');
@@ -1403,7 +1434,7 @@
       launcher.setAttribute('aria-expanded', 'true');
       window.setTimeout(function () { input.focus(); }, 120);
       if (!log.childElementCount) {
-        addMessage('Thanks for reaching out. This is a prototype assistant, so replies are simulated. How can we help?', 'agent');
+        addMessage('Thanks for reaching out. This is a prototype assistant, so replies are simulated. How can we help? You can ask for a person at any time.', 'agent');
       }
     }
 
@@ -1416,6 +1447,33 @@
       launcher.focus();
     }
 
+    function showHandoff() {
+      var card = document.createElement('div');
+      card.className = 'chat-handoff';
+      card.innerHTML = '<strong>Connecting you to a person</strong><p>In the live site this opens an agent chat or creates a ticket. In this prototype, contact the team directly.</p><div class="handoff-actions"><a class="btn btn-primary" href="tel:4702045364">Call 470-204-5364</a><a class="btn btn-ghost" href="mailto:services@peachstatemoldsolutions.com">Email the team</a></div><form class="handoff-form"><label>Your name<input type="text" name="name" autocomplete="name" required></label><label>Phone<input type="tel" name="phone" autocomplete="tel" required></label><label>What do you need?<textarea name="message" rows="2" required></textarea></label><button class="btn btn-primary" type="submit">Request a handoff</button></form><p class="status"></p>';
+      log.appendChild(card);
+
+      var handoffForm = card.querySelector('form');
+      var status = card.querySelector('.status');
+      handoffForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        status.textContent = 'Request noted in this prototype. No message was sent; in the live site this would create a ticket for an agent.';
+        Array.prototype.forEach.call(handoffForm.querySelectorAll('input, textarea, button'), function (field) { field.disabled = true; });
+      });
+      scrollLog();
+    }
+
+    function escalate() {
+      if (escalated) { return; }
+      escalated = true;
+      addMessage('This needs a person. I am routing this to a human now.', 'agent');
+      showHandoff();
+      quick.style.display = 'none';
+      input.disabled = true;
+      var send = form.querySelector('button[type="submit"]');
+      send.disabled = true;
+    }
+
     launcher.addEventListener('click', function () {
       if (open) { closeChat(); } else { openChat(); }
     });
@@ -1425,15 +1483,29 @@
     });
     form.addEventListener('submit', function (event) {
       event.preventDefault();
+      if (escalated) { return; }
       var text = input.value.trim();
       if (!text) { return; }
       addMessage(text, 'user');
       input.value = '';
-      reply(text);
+      userTurns += 1;
+
+      if (/human|agent|person|representative|real person|speak to someone|complaint|refund|legal|\bhard\b|complicated|confus|not working/i.test(text)) {
+        escalate();
+        return;
+      }
+
+      var answer = getReply(text);
+      if (answer === DEFAULT_REPLY && userTurns >= 4) {
+        escalate();
+        return;
+      }
+      reply(answer);
     });
     quick.addEventListener('click', function (event) {
-      var button = event.target.closest('button[data-question]');
+      var button = event.target.closest('button[data-question], #chat-human');
       if (!button) { return; }
+      if (button.id === 'chat-human') { escalate(); return; }
       input.value = button.dataset.question;
       form.requestSubmit();
     });
