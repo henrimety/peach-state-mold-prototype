@@ -468,6 +468,17 @@
   .reviews .card { background: #fff; }
   .stars { color: #b7791f; letter-spacing: 1px; margin-bottom: 0.5rem; }
   .review p { font-size: 0.96rem; }
+  .review-empty {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: clamp(1.75rem, 4vw, 3rem);
+    text-align: center;
+  }
+  .review-empty .icon { margin: 0 auto 1rem; }
+  .review-empty h3 { font-size: 1.35rem; }
+  .review-empty p { color: var(--ink-2); }
+  .review-empty .btn { margin: 0.25rem 0 0.75rem; }
+  .review-empty .fine { max-width: 36rem; margin: 0 auto; }
   .review-footer {
     display: flex;
     justify-content: space-between;
@@ -1218,24 +1229,16 @@
       <div class="section-head">
         <p class="eyebrow">Customer feedback</p>
         <h2 id="reviews-title">What customers say</h2>
-        <p class="lead">This layout is a placeholder. Replace it with verified reviews and permission before publishing.</p>
+        <p class="lead">Google has a listing for the business, but no review content is publicly visible without a sign-in. This section will display verified reviews, with their source and date, when they are available.</p>
       </div>
-      <div class="grid-3">
-        <div class="card review">
-          <div class="stars" role="img" aria-label="Five out of five stars">★★★★★</div>
-          <p>“The inspection explained what was happening and what would happen next.”</p>
-          <div class="review-footer"><span>Sample homeowner</span><span class="sample-tag">Sample</span></div>
+      <div class="card review-empty">
+        <div class="icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.4l-5.8 3 1.1-6.45-4.7-4.6 6.5-.95L12 2.5Z"/></svg>
         </div>
-        <div class="card review">
-          <div class="stars" role="img" aria-label="Five out of five stars">★★★★★</div>
-          <p>“We received the report before deciding anything, which made the choice simple.”</p>
-          <div class="review-footer"><span>Sample property owner</span><span class="sample-tag">Sample</span></div>
-        </div>
-        <div class="card review">
-          <div class="stars" role="img" aria-label="Five out of five stars">★★★★★</div>
-          <p>“The work area was kept clean, and the crew walked us through the finish.”</p>
-          <div class="review-footer"><span>Sample client</span><span class="sample-tag">Sample</span></div>
-        </div>
+        <h3>No reviews to display</h3>
+        <p>Be the first to share your experience. A Google review helps the next homeowner decide.</p>
+        <p><a class="btn btn-primary" href="https://www.google.com/maps/search/Peach+State+Mold+Solutions" target="_blank" rel="noopener">Review on Google</a></p>
+        <p class="fine">The listing shows a 5.0 rating, but no individual reviews are publicly visible.</p>
       </div>
     </div>
   </section>
