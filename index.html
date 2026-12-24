@@ -438,6 +438,15 @@
     color: var(--muted);
     font-size: 0.8rem;
   }
+  .invoice-text-box {
+    margin-top: 1rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fbfaf7;
+    font-size: 0.9rem;
+  }
+  .invoice-text-box p:last-child { margin-bottom: 0; }
   @media (max-width: 720px) {
     .invoice-meta { grid-template-columns: 1fr 1fr; }
     .invoice-table { font-size: 0.82rem; }
@@ -924,6 +933,7 @@
       <a href="#process">Process</a>
       <a href="#inspection">Inspection</a>
       <a href="#sample-invoice">Invoice</a>
+      <a href="#sample-report">Report</a>
       <a href="#services">Services</a>
       <a href="#areas">Areas</a>
       <a href="#faq">FAQ</a>
@@ -1071,6 +1081,7 @@
         <p class="eyebrow">Sample document</p>
         <h2 id="sample-invoice-title">See the invoice your work comes with</h2>
         <p class="lead">This sample comes from a real job. The customer name has been removed; the property address, scope, equipment, and total are unchanged.</p>
+        <p style="margin:1rem 0 0"><a class="btn btn-ghost" href="#sample-report">See the sample inspection report</a></p>
       </div>
 
       <div class="invoice-sheet">
@@ -1154,6 +1165,101 @@
         <div class="invoice-footer">
           <span>Sample document. Customer name removed.</span>
           <span>Not a quote for a specific property.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sample-report" aria-labelledby="sample-report-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Sample inspection report</p>
+        <h2 id="sample-report-title">See the inspection report behind the quote</h2>
+        <p class="lead">This report comes from the same job as the invoice. The customer name has been removed; the property address, findings, equipment, and level guidance are unchanged.</p>
+      </div>
+
+      <div class="invoice-sheet">
+        <div class="invoice-top">
+          <div>
+            <p class="invoice-eyebrow">Inspection &amp; assessment</p>
+            <h3 class="invoice-brand">Peach State Mold Solutions</h3>
+            <p class="invoice-sub">Sample inspection report · Customer name removed</p>
+          </div>
+          <span class="invoice-badge">Sample</span>
+        </div>
+
+        <div class="invoice-meta">
+          <div><span>Inspection date</span><strong>11/3/2026</strong></div>
+          <div><span>Inspection time</span><strong>10:00 A.M.</strong></div>
+          <div><span>Work order</span><strong>Sample</strong></div>
+          <div><span>Service</span><strong>Remediation &amp; air duct cleaning</strong></div>
+          <div><span>Customer</span><strong>[Customer name]</strong></div>
+          <div><span>Property</span><strong>460 Scarborough, Ellenwood, GA 30294</strong></div>
+        </div>
+
+        <h4 class="invoice-section-title">Service location</h4>
+        <div class="invoice-table-wrap">
+          <table class="invoice-table">
+            <thead>
+              <tr><th scope="col">Service location</th><th scope="col">Service required</th><th scope="col" class="num">Size (Sq. Ft.)</th><th scope="col">Level</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Upstairs bathroom</td>
+                <td>Brush, HEPA vac, &amp; wipe down upstairs bathroom with approved antimicrobial agent (224 Sq. Ft.). Deployment of equipment.</td>
+                <td class="num">224</td>
+                <td>Level 3 · Significant contamination</td>
+              </tr>
+              <tr>
+                <td>Attic</td>
+                <td>Brush, HEPA vac, and treat joists with approved antimicrobial agent (12 Sq. Ft.). Deployment of equipment.</td>
+                <td class="num">12</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Air ducts</td>
+                <td>Air duct cleaning; cleaning of plenum; antimicrobial wipedown of all vents and return covers and interiors; replacement of air filter; electrostatic antimicrobial fogging of entire air duct system.</td>
+                <td class="num">—</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="invoice-note">
+          <strong>Inspection note</strong>
+          Thermal imaging has identified areas of elevated moisture within the living room ceiling. The findings may indicate potential water intrusion associated with roof damage. Further assessment will be conducted upon completion of the scheduled work to evaluate the affected areas, determine the extent of moisture intrusion, and identify any additional remediation needs.
+        </div>
+
+        <div class="invoice-section-title" style="margin-top:1.5rem">Electrostatic antimicrobial fogging</div>
+        <div class="invoice-text-box">
+          <p><strong>Electrostatic Antimicrobial fogging of Entire Home.</strong> Electrostatic fogging is a cleaning and disinfecting process that uses a specialized machine to spray a fine mist of antimicrobial solution. This mist contains charged particles that adhere to surfaces. This provides a thorough and even coat of disinfectant.</p>
+        </div>
+
+        <div class="equipment-box">
+          <div><strong>Equipment deployed:</strong> 1x dehumidifier</div>
+          <div><strong>1x air scrubber</strong></div>
+        </div>
+
+        <h4 class="invoice-section-title">Legend (security level)</h4>
+        <div class="invoice-table-wrap">
+          <table class="invoice-table">
+            <thead>
+              <tr><th scope="col">Level</th><th scope="col">Contamination</th><th scope="col">Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Level 1 · Minimal</td><td>Minimal contamination</td><td>Small, isolated areas of mold growth; low risk to health and structure; easy to remediate.</td></tr>
+              <tr><td>Level 2 · Moderate</td><td>Moderate contamination</td><td>Larger or multiple areas of mold growth; some risk to health and structure; requires more extensive remediation.</td></tr>
+              <tr><td>Level 3 · Significant</td><td>Significant contamination</td><td>Extensive mold growth throughout a room or area; moderate to high risk to health and structure; complex remediation, including potential material removal.</td></tr>
+              <tr><td>Level 4 · Heavy</td><td>Heavy contamination</td><td>Severe mold growth covering a large area; moderate to high risk to health and structure; extensive remediation, possibly involving demolition and reconstruction.</td></tr>
+              <tr><td>Level 5 · Extreme</td><td>Extreme contamination</td><td>Widespread, severe mold infestation; severe risk to health and structure; extensive and intensive remediation, often involving complete reconstruction.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="invoice-footer">
+          <span>Sample inspection report. Customer name removed.</span>
+          <span>Not a report for a specific property.</span>
         </div>
       </div>
     </div>
