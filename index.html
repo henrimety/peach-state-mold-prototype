@@ -306,6 +306,148 @@
   .callout p:last-child { margin-bottom: 0; }
   .callout strong { display: block; margin-bottom: 0.35rem; }
 
+  .invoice-sheet {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 24px 60px -40px rgba(20, 33, 28, 0.45);
+  }
+  .invoice-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 3px solid var(--brand);
+  }
+  .invoice-eyebrow {
+    margin: 0 0 0.35rem;
+    color: var(--brand);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .invoice-brand {
+    margin: 0;
+    font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+    letter-spacing: -0.02em;
+  }
+  .invoice-sub {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .invoice-badge {
+    flex: none;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    background: var(--brand-soft);
+    color: var(--brand-dark);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .invoice-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.9rem 1.25rem;
+    margin-bottom: 1.25rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .invoice-meta div { display: grid; gap: 0.15rem; }
+  .invoice-meta span {
+    color: var(--muted);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .invoice-meta strong { font-size: 0.94rem; }
+  .invoice-section-title {
+    margin: 1.5rem 0 0.6rem;
+    color: var(--brand-dark);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .invoice-table-wrap { overflow-x: auto; }
+  .invoice-table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  .invoice-table th {
+    padding: 0.55rem 0.5rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.07em;
+    text-align: left;
+    text-transform: uppercase;
+  }
+  .invoice-table td {
+    padding: 0.7rem 0.5rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .invoice-table tr:last-child td { border-bottom: 0; }
+  .invoice-table .num { text-align: right; white-space: nowrap; }
+  .invoice-table tfoot td {
+    padding-top: 0.85rem;
+    border-top: 2px solid var(--ink);
+    border-bottom: 0;
+    font-weight: 700;
+  }
+  .invoice-note {
+    margin: 1.25rem 0 0;
+    padding: 0.9rem 1rem;
+    border-left: 4px solid var(--brand);
+    border-radius: 0 12px 12px 0;
+    background: var(--brand-soft);
+    font-size: 0.9rem;
+  }
+  .invoice-note strong { display: block; margin-bottom: 0.25rem; }
+  .equipment-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+    margin-top: 1rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font-size: 0.9rem;
+  }
+  .equipment-box strong { margin-right: 0.35rem; }
+  .invoice-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  @media (max-width: 720px) {
+    .invoice-meta { grid-template-columns: 1fr 1fr; }
+    .invoice-table { font-size: 0.82rem; }
+    .invoice-table th, .invoice-table td { padding: 0.6rem 0.4rem; }
+  }
+  @media (max-width: 480px) {
+    .invoice-meta { grid-template-columns: 1fr; }
+    .invoice-top { flex-direction: column; }
+  }
+
   .services .card p:last-child { margin-bottom: 0; color: var(--ink-2); font-size: 0.95rem; }
 
   .cost-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1.5rem; align-items: start; }
@@ -770,6 +912,7 @@
     <nav aria-label="Main">
       <a href="#process">Process</a>
       <a href="#inspection">Inspection</a>
+      <a href="#sample-invoice">Invoice</a>
       <a href="#services">Services</a>
       <a href="#areas">Areas</a>
       <a href="#faq">FAQ</a>
@@ -905,6 +1048,101 @@
             <li><span class="check-mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></span><span>Next steps and a timeline</span></li>
           </ul>
           <p style="margin:1rem 0 0">You will not be asked to pay for the inspection or to approve work before you see the report.</p>
+          <p style="margin:0.75rem 0 0"><a class="btn btn-ghost" href="#sample-invoice">See a sample invoice</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sample-invoice" aria-labelledby="sample-invoice-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Sample document</p>
+        <h2 id="sample-invoice-title">See the invoice your work comes with</h2>
+        <p class="lead">This sample comes from a real job. Customer and property details have been removed; the scope, equipment, and total are unchanged.</p>
+      </div>
+
+      <div class="invoice-sheet">
+        <div class="invoice-top">
+          <div>
+            <p class="invoice-eyebrow">Inspection &amp; assessment</p>
+            <h3 class="invoice-brand">Peach State Mold Solutions</h3>
+            <p class="invoice-sub">Sample invoice · Customer details removed</p>
+          </div>
+          <span class="invoice-badge">Sample</span>
+        </div>
+
+        <div class="invoice-meta">
+          <div><span>Inspection date</span><strong>11/3/2026</strong></div>
+          <div><span>Inspection time</span><strong>10:00 A.M.</strong></div>
+          <div><span>Work order</span><strong>Sample</strong></div>
+          <div><span>Service</span><strong>Remediation &amp; air duct cleaning</strong></div>
+          <div><span>Customer</span><strong>[Customer name]</strong></div>
+          <div><span>Property</span><strong>[Property address]</strong></div>
+        </div>
+
+        <h4 class="invoice-section-title">Service required</h4>
+        <div class="invoice-table-wrap">
+          <table class="invoice-table">
+            <thead>
+              <tr><th scope="col">Service location</th><th scope="col">Service required</th><th scope="col" class="num">Size (Sq. Ft.)</th><th scope="col">Level</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Upstairs bathroom</td>
+                <td>Brush, HEPA vac, and wipe-down with approved antimicrobial agent; deployment of equipment</td>
+                <td class="num">224</td>
+                <td>Level 3 · Significant contamination</td>
+              </tr>
+              <tr>
+                <td>Attic</td>
+                <td>Brush, HEPA vac, and treat joists with approved antimicrobial agent; deployment of equipment</td>
+                <td class="num">12</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Air ducts</td>
+                <td>Air duct cleaning; cleaning of plenum; antimicrobial wipedown of all vents, return covers, and interiors; replacement of air filter; electrostatic antimicrobial fogging of the entire air duct system</td>
+                <td class="num">—</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="invoice-note">
+          <strong>Inspection note</strong>
+          Thermal imaging identified areas of elevated moisture within the living room ceiling. The findings may indicate potential water intrusion associated with roof damage. Further assessment will be conducted upon completion of the scheduled work to evaluate the affected areas, determine the extent of moisture intrusion, and identify any additional remediation needs.
+        </div>
+
+        <div class="equipment-box">
+          <div><strong>Equipment deployed:</strong> 1x dehumidifier</div>
+          <div><strong>1x air scrubber</strong></div>
+        </div>
+
+        <h4 class="invoice-section-title">Cost</h4>
+        <div class="invoice-table-wrap">
+          <table class="invoice-table">
+            <thead>
+              <tr><th scope="col">Description</th><th scope="col" class="num">Size (Sq. Ft.)</th><th scope="col" class="num">Cost</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>General inspection and assessment</td><td class="num">N/A</td><td class="num">Free</td></tr>
+              <tr><td>Bathroom — brushing / HEPA vac / antimicrobial treatment / wipedown</td><td class="num">224</td><td class="num">$300.00</td></tr>
+              <tr><td>Attic — brushing / HEPA vac / antimicrobial treatment</td><td class="num">12</td><td class="num">Free</td></tr>
+              <tr><td>Air ducts — air duct cleaning / filter replacement</td><td class="num">—</td><td class="num">$450.00</td></tr>
+              <tr><td>Deployment of equipment</td><td class="num">—</td><td class="num">$100.00</td></tr>
+              <tr><td>Electrostatic antimicrobial fogging</td><td class="num">—</td><td class="num">$220.00</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><td colspan="2">Total</td><td class="num">$1,070.00</td></tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="invoice-footer">
+          <span>Sample document. Customer and property details removed.</span>
+          <span>Not a quote for a specific property.</span>
         </div>
       </div>
     </div>
