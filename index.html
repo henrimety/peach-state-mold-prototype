@@ -497,6 +497,14 @@
     color: var(--muted);
     margin-top: 1rem;
   }
+  .review-grid {
+    display: grid;
+    gap: 1rem;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .review-text { font-size: 1.02rem; }
+  .review-cta { display: flex; justify-content: center; margin-top: 1.25rem; }
   .sample-tag { font-style: italic; }
 
   #faq details { border-bottom: 1px solid var(--line); padding: 1rem 0; }
@@ -1322,7 +1330,7 @@
         <li>Atlanta</li><li>Buckhead</li><li>Decatur</li><li>Marietta</li><li>Roswell</li><li>Alpharetta</li>
         <li>Sandy Springs</li><li>Brookhaven</li><li>Dunwoody</li><li>Chamblee</li><li>East Cobb</li><li>Vinings</li>
       </ul>
-      <p class="fine" style="margin-top:1rem">Confirm the final service-area list before publishing.</p>
+      <p class="fine" style="margin-top:1rem">Metro Atlanta and surrounding communities.</p>
     </div>
   </section>
 
@@ -1331,16 +1339,17 @@
       <div class="section-head">
         <p class="eyebrow">Customer feedback</p>
         <h2 id="reviews-title">What customers say</h2>
-        <p class="lead">Google has a listing for the business, but no review content is publicly visible without a sign-in. This section will display verified reviews, with their source and date, when they are available.</p>
+        <p class="lead">Google reviews are shown below with their source and date.</p>
       </div>
-      <div class="card review-empty">
-        <div class="icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.4l-5.8 3 1.1-6.45-4.7-4.6 6.5-.95L12 2.5Z"/></svg>
-        </div>
-        <h3>No reviews to display</h3>
-        <p>Be the first to share your experience. A Google review helps the next homeowner decide.</p>
-        <p><a class="btn btn-primary" href="https://www.google.com/maps/search/Peach+State+Mold+Solutions" target="_blank" rel="noopener">Review on Google</a></p>
-        <p class="fine">The listing shows a 5.0 rating, but no individual reviews are publicly visible.</p>
+      <div class="review-grid">
+        <article class="card review">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="review-text">They did such a thorough job assessing my home and took their time to explain the different treatment options they had available to help!! They were super professional and made sure I understood what they were doing every step of the way.</p>
+          <div class="review-footer"><strong>Google review</strong><span>7 months ago</span></div>
+        </article>
+      </div>
+      <div class="review-cta">
+        <a class="btn btn-primary" href="https://www.google.com/maps/search/Peach+State+Mold+Solutions" target="_blank" rel="noopener">Review on Google</a>
       </div>
     </div>
   </section>
