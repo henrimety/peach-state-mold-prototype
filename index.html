@@ -1836,7 +1836,7 @@
     function escalate() {
       if (escalated) { return; }
       escalated = true;
-      addMessage('This needs a person. I am routing this to a human now.', 'agent');
+      addMessage('This needs a person. Please contact the team directly, or send the request below.', 'agent');
       showHandoff();
       quick.style.display = 'none';
       input.disabled = true;
